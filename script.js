@@ -66,3 +66,37 @@ if (footer) {
 
 console.log("TechNova website loaded successfully!");
 
+
+/* =====================================
+   6. SAFE NUMBER CONVERSION
+===================================== */
+
+const num1Input = document.getElementById("num1");
+const num2Input = document.getElementById("num2");
+const calculateButton = document.getElementById("calculateButton");
+const result = document.getElementById("result");
+
+if (num1Input && num2Input && calculateButton && result) {
+
+    calculateButton.addEventListener("click", function () {
+
+        const value1 = Number(num1Input.value);
+        const value2 = Number(num2Input.value);
+
+        if (
+            num1Input.value.trim() === "" ||
+            num2Input.value.trim() === "" ||
+            !Number.isFinite(value1) ||
+            !Number.isFinite(value2)
+        ) {
+            result.textContent = "Please enter valid numbers.";
+            return;
+        }
+
+        const sum = value1 + value2;
+
+        result.textContent = `The sum is: ${sum}`;
+
+    });
+
+}
