@@ -1,102 +1,104 @@
 
 /* =====================================
-   1. SELECT HTML ELEMENTS
+   1. CALCULATION FUNCTION
 ===================================== */
 
-const contactButton = document.getElementById("contactButton");
-const message = document.getElementById("message");
+function calculateSum(value1, value2) {
 
+    if (
+        String(value1).trim() === "" ||
+        String(value2).trim() === ""
+    ) {
+        return null;
+    }
 
-/* =====================================
-   2. CONTACT BUTTON FUNCTIONALITY
-===================================== */
+    const num1 = Number(value1);
+    const num2 = Number(value2);
 
-if (contactButton && message) {
+    if (!Number.isFinite(num1) || !Number.isFinite(num2)) {
+        return null;
+    }
 
-    contactButton.addEventListener("click", function () {
-
-        message.textContent =
-            "Thank you for your interest! We would love to hear from you.";
-
-    });
-
+    return num1 + num2;
 }
 
 
 /* =====================================
-   3. NAVIGATION ACTIVE STATE
+   2. WEBSITE FUNCTIONALITY
 ===================================== */
 
-const navLinks = document.querySelectorAll(".nav-links a");
+if (typeof document !== "undefined") {
 
-navLinks.forEach(function (link) {
+    // Select HTML elements
+    const contactButton = document.getElementById("contactButton");
+    const message = document.getElementById("message");
 
-    link.addEventListener("click", function () {
-
-        navLinks.forEach(function (item) {
-            item.classList.remove("active");
+    // Contact button functionality
+    if (contactButton && message) {
+        contactButton.addEventListener("click", function () {
+            message.textContent =
+                "Thank you for your interest! We would love to hear from you.";
         });
+    }
 
-        link.classList.add("active");
+    // Navigation active state
+    const navLinks = document.querySelectorAll(".nav-links a");
 
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+
+            navLinks.forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            link.classList.add("active");
+        });
     });
 
-});
+    // Footer year automation
+    const footer = document.querySelector("footer p");
 
+    if (footer) {
+        const currentYear = new Date().getFullYear();
 
-/* =====================================
-   4. FOOTER YEAR AUTOMATION
-===================================== */
+        footer.textContent =
+            `© ${currentYear} TechNova. All rights reserved.`;
+    }
 
-const footer = document.querySelector("footer p");
+    // Website loaded message
+    console.log("TechNova website loaded successfully!");
 
-if (footer) {
+    // Calculator functionality
+    const num1Input = document.getElementById("num1");
+    const num2Input = document.getElementById("num2");
+    const calculateButton = document.getElementById("calculateButton");
+    const result = document.getElementById("result");
 
-    const currentYear = new Date().getFullYear();
+    if (num1Input && num2Input && calculateButton && result) {
 
-    footer.textContent =
-        `© ${currentYear} TechNova. All rights reserved.`;
+        calculateButton.addEventListener("click", function () {
 
+            const sum = calculateSum(
+                num1Input.value,
+                num2Input.value
+            );
+
+            if (sum === null) {
+                result.textContent = "Please enter valid numbers.";
+                return;
+            }
+
+            result.textContent = `The sum is: ${sum}`;
+
+        });
+    }
 }
 
 
 /* =====================================
-   5. WEBSITE LOADED MESSAGE
+   3. EXPORT FUNCTION FOR JASMINE TESTS
 ===================================== */
 
-console.log("TechNova website loaded successfully!");
-
-
-/* =====================================
-   6. SAFE NUMBER CONVERSION
-===================================== */
-
-const num1Input = document.getElementById("num1");
-const num2Input = document.getElementById("num2");
-const calculateButton = document.getElementById("calculateButton");
-const result = document.getElementById("result");
-
-if (num1Input && num2Input && calculateButton && result) {
-
-    calculateButton.addEventListener("click", function () {
-
-        const value1 = Number(num1Input.value);
-        const value2 = Number(num2Input.value);
-
-        if (
-            num1Input.value.trim() === "" ||
-            num2Input.value.trim() === "" ||
-            !Number.isFinite(value1) ||
-            !Number.isFinite(value2)
-        ) {
-            result.textContent = "Please enter valid numbers.";
-            return;
-        }
-
-        const sum = value1 + value2;
-
-        result.textContent = `The sum is: ${sum}`;
-
-    });
-
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { calculateSum };
 }
