@@ -1,0 +1,294 @@
+
+/* =====================================
+   1. GLOBAL RESET AND VARIABLES
+===================================== */
+
+:root {
+    --background: #0b1120;
+    --surface: #151f32;
+    --surface-hover: #1d2a40;
+    --primary: #00e5c0;
+    --secondary: #0095ff;
+    --text: #f1f5f9;
+    --muted: #a0aec0;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* =====================================
+   2. NAVIGATION BAR
+===================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11, 17, 32, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+    padding: 18px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+
+.hero {
+    min-height: 540px;
+    padding: 100px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(0, 229, 192, 0.12),
+            transparent 55%
+        );
+}
+
+.hero h1 {
+    max-width: 850px;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+/* =====================================
+   4. BUTTONS
+===================================== */
+
+.btn,
+#contactButton {
+    display: inline-block;
+    background: var(--primary);
+    color: #07131b;
+
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.btn:hover,
+#contactButton:hover {
+    background: #48f5d9;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 229, 192, 0.2);
+}
+
+/* =====================================
+   5. CONTENT SECTIONS
+===================================== */
+
+.content-section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 90px 25px;
+    text-align: center;
+}
+
+.content-section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.content-section > p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: var(--muted);
+}
+
+/* =====================================
+   6. SERVICE CARDS
+===================================== */
+
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.service-card {
+    background: var(--surface);
+    padding: 35px 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    background: var(--surface-hover);
+    border-color: var(--primary);
+}
+
+.service-card h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =====================================
+   7. CONTACT SECTION
+===================================== */
+
+#contact {
+    margin-bottom: 40px;
+}
+
+#contactButton {
+    margin-top: 10px;
+}
+
+#message {
+    color: var(--primary);
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* =====================================
+   8. FOOTER
+===================================== */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: #080d18;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =====================================
+   9. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 75px 20px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .service-list {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section {
+        padding: 65px 20px;
+    }
+
+    .content-section h2 {
+        font-size: 29px;
+    }
+}
+
+/* =====================================
+   10. ACCESSIBILITY
+===================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
