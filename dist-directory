@@ -1,0 +1,6 @@
+asset [1m[32mindex.html[39m[22m 3.29 KiB [1m[33m[compared for emit][39m[22m [from: index.html] [1m[32m[copied][39m[22m [1m[32m[minimized][39m[22m
+asset [1m[32mstyle.css[39m[22m 2.93 KiB [1m[33m[compared for emit][39m[22m [from: style.css] [1m[32m[copied][39m[22m [1m[32m[minimized][39m[22m
+asset [1m[32mbundle.js[39m[22m 1.27 KiB [1m[33m[compared for emit][39m[22m [1m[32m[minimized][39m[22m (name: main)
+asset [1m[32mfavicon.svg[39m[22m 394 bytes [1m[33m[compared for emit][39m[22m [from: favicon.svg] [1m[32m[copied][39m[22m
+[1m./script.js[39m[22m 2.63 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+webpack 5.113.0 compiled [1m[32msuccessfully[39m[22m in 362 ms
